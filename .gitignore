@@ -1,0 +1,4 @@
+access_log.txt
+security_report.json
+.env
+__pycache__/

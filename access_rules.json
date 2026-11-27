@@ -1,0 +1,12 @@
+{
+    "permissions": {
+        "admin": ["payroll"],
+        "employee": ["schedule"],
+        "ai_agent": ["customer_data"]
+    },
+    "actions": {
+        "admin": ["read", "edit"],
+        "employee": ["read"],
+        "ai_agent": ["read"]
+    }
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "role": "ai_agent",
+        "resource": "customer_data",
+        "action": "read"
+    },
+    {
+        "role": "ai_agent",
+        "resource": "customer_data",
+        "action": "delete"
+    },
+    {
+        "role": "employee",
+        "resource": "schedule",
+        "action": "read"
+    },
+    {
+        "role": "unknown_user",
+        "resource": "customer_data",
+        "action": "read"
+    },
+    {
+        "role": "ai_agent",
+        "resource": "customer_data"
+    }
+]
