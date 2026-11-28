@@ -31,10 +31,17 @@ def log_access(role, resource, action, result):
         log_file.write(f"{datetime.now()} | {role} | {resource} | {action} | {result}\n")
 
 def validate_request(request):
+    if not isinstance(request, dict):
+        return False
     required_fields = ["role", "resource", "action"]
 
     for field in required_fields:
-        if request.get(field) is None:
+        value = request.get(field)
+
+        if not isinstance(value, str):
+            return False
+
+        if not value.strip():
             return False
 
     return True
@@ -163,6 +170,18 @@ print("INPUT VALIDATION TEST PASSED")
 
 assert validate_request({"role": "ai_agent", "resource": "customer_data", "action": "read"}) == True
 print("VALID REQUEST TEST PASSED")
+
+assert validate_request({"role": "", "resource": "customer_data", "action": "read"}) == False
+print("EMPTY ROLE TEST PASSED")
+
+assert validate_request({"role": 123, "resource": "customer_data", "action": "read"}) == False
+print("INVALID DATA TYPE TEST PASSED")
+
+assert validate_request({"role": "   ", "resource": "customer_data", "action": "read"}) == False
+print("WHITESPACE TEST PASSED")
+
+assert validate_request("hello") == False
+print("MALFORMED REQUEST TEST PASSED")
 
 security_report = {
 "generated_at": datetime.now().isoformat(),
