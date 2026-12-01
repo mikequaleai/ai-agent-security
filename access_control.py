@@ -72,14 +72,20 @@ for request in requests_to_test:
         invalid_count += 1
         medium_risk_count += 1
 
-        role = request.get("role")
-        resource = request.get("resource")
-        action = request.get("action")
+        if isinstance(request, dict):
+            role = request.get("role")
+            resource = request.get("resource")
+            action = request.get("action")
+        else:
+            role = "UNKNOWN"
+            resource = "UNKNOWN"
+            action = "UNKNOWN"
+
         result = "INVALID REQUEST"
 
         flagged_requests.append({
             "request": request,
-            "reason": "MISSING REQUIRED FIELD",
+            "reason": "INVALID REQUEST FORMAT",
             "risk": "MEDIUM"
 })
 
