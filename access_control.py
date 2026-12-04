@@ -6,23 +6,39 @@ try:
         rules = json.load(file)
 except FileNotFoundError:
     print("ERROR: access_rules.json was not found")
-    rules = {"permissions": {}, "actions": {}}
+    raise SystemExit(1)
 
 except json.JSONDecodeError:
     print("ERROR: access_rules.json contains invalid JSON")
-    rules = {"permissions": {}, "actions": {}}
-
+    raise SystemExit(1)
 try:
  with open("access_requests.json", "r") as file:
         requests_from_file = json.load(file)
 except FileNotFoundError:
     print("ERROR: access_requests.json was not found")
-    requests_from_file = []
+    raise SystemExit(1)
 except json.JSONDecodeError:
     print("ERROR: access_requests.json contains invalid JSON")
-    requests_from_file = []
+    raise SystemExit(1)
+if not isinstance(requests_from_file, list):
+    print("ERROR: Access requests must be a list")
+    raise SystemExit(1)
 
-    print("Requests loaded from JSON:", len(requests_from_file))
+print("Requests loaded from JSON:", len(requests_from_file))
+
+
+if not isinstance(rules, dict):
+    print("ERROR: Security rules must be a dictionary")
+    raise SystemExit(1)
+
+if not isinstance(rules.get("permissions"), dict):
+    print("ERROR: Invalid permissions structure")
+    raise SystemExit(1)
+
+if not isinstance(rules.get("actions"), dict):
+    print("ERROR: Invalid actions structure")
+    raise SystemExit(1)
+
 permissions = rules["permissions"]
 actions = rules["actions"]
 
@@ -112,26 +128,6 @@ for request in requests_to_test:
 
     print(role, resource, action, "->", result)
     log_access(role, resource, action, result)
-    continue     
-    role = request.get("role")
-    resource = request.get("resource")
-    action = request.get("action")
-
-    result = check_access(role, resource, action)
-
-    if result == "ACCESS GRANTED":
-        granted_count += 1
-    else:
-        denied_count += 1
-
-    print(role, resource, action, "->", result)
-    log_access(role, resource, action, result)
-
-if denied_count > 0 or invalid_count > 0:
-    security_status = "REVIEW REQUIRED"
-else:
-    security_status = "NORMAL"
-
 if denied_count > 0 or invalid_count > 0:
     security_status = "REVIEW REQUIRED"
 else:
